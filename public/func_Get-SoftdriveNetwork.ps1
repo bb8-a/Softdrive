@@ -1,57 +1,5 @@
 function Get-SoftdriveNetwork
 {
-<#
-    .SYNOPSIS
-        Get Networks.
-
-    .DESCRIPTION
-        Get a list of available networks.
-
-        GET /networks (OperationId: GetNetworks).
-
-        When you connected with Connect-Softdrive -OrganizationId, that organization is used unless you pass -OrganizationId.
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER OrganizationId
-        Filter networks by organization. A GUID.
-
-    .PARAMETER ClusterName
-        Filter networks by cluster availability.
-
-    .PARAMETER FleetEnabled
-        Filter networks by fleet enablement.
-
-    .PARAMETER RegionId
-        Filter networks by region. A GUID.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Get-SoftdriveNetwork
-
-        Get Networks.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(DefaultParameterSetName = 'Default', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

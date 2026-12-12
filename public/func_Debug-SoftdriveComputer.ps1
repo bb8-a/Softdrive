@@ -1,52 +1,5 @@
 function Debug-SoftdriveComputer
 {
-<#
-    .SYNOPSIS
-        Troubleshoot computer.
-
-    .DESCRIPTION
-        Troubleshoot a computer when Softstream is not working as expected.
-
-        POST /computers/{id}/troubleshoot (OperationId: TroubleshootComputer).
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER ComputerId
-        The ID of the computer. Accepts pipeline input by property name.
-
-    .PARAMETER Reinstall
-        Whether to reinstall as part of the troubleshoot action.
-
-    .PARAMETER Standalone
-        Whether to skip the cloud request.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Debug-SoftdriveComputer -ComputerId '00000000-0000-0000-0000-000000000000' -WhatIf
-
-        Troubleshoot computer. Preview first with -WhatIf.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', DefaultParameterSetName = 'Default', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

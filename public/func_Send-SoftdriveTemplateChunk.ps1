@@ -1,57 +1,5 @@
 function Send-SoftdriveTemplateChunk
 {
-<#
-    .SYNOPSIS
-        Upload template.
-
-    .DESCRIPTION
-        Upload a new template.
-
-        POST /templates/{id}/upload (OperationId: UploadTemplate).
-
-        The request is sent as multipart/form-data.
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER TemplateId
-        The ID of the template. Accepts pipeline input by property name.
-
-    .PARAMETER ChunkNumber
-        The number of the chunk being uploaded.
-
-    .PARAMETER TotalChunks
-        The total number of chunks being uploaded.
-
-    .PARAMETER Chunk
-        The file chunk of the template to upload. Path of the file to upload.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Send-SoftdriveTemplateChunk -TemplateId '00000000-0000-0000-0000-000000000000' -ChunkNumber 1 -TotalChunks 1 -Chunk 'C:\Temp\chunk.bin'
-
-        Upload template.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium', DefaultParameterSetName = 'Properties', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

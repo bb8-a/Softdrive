@@ -1,52 +1,5 @@
 function Get-SoftdriveComputerConnectionInfo
 {
-<#
-    .SYNOPSIS
-        Connect to computer.
-
-    .DESCRIPTION
-        Connect to a computer via Softstream.
-
-        GET /computers/{id}/connect (OperationId: ConnectToComputer).
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER ComputerId
-        The ID of the computer. Accepts pipeline input by property name.
-
-    .PARAMETER Version
-        The version of the Softnet client to use. Allowed values: stable, internal.
-
-    .PARAMETER Port
-        The port of the application to connect to.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Get-SoftdriveComputerConnectionInfo -ComputerId '00000000-0000-0000-0000-000000000000'
-
-        Connect to computer.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(DefaultParameterSetName = 'Default', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

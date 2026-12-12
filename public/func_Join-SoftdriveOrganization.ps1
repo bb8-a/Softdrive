@@ -1,59 +1,5 @@
 function Join-SoftdriveOrganization
 {
-<#
-    .SYNOPSIS
-        Accept invite.
-
-    .DESCRIPTION
-        Accept an invite to join an organization.
-
-        POST /users/accept-invite (OperationId: AcceptUserInvite).
-
-        Use the parameters to set the properties of the request body, or pass a complete body with -Body (a hashtable, an object or a JSON string).
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER Password
-        The password of the user. Accepts a SecureString.
-
-    .PARAMETER TempToken
-        Temporary token used to validate the request. Accepts a SecureString.
-
-    .PARAMETER Body
-        The complete request body, as a hashtable, an object or a JSON string. Use it instead of the individual property parameters.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Join-SoftdriveOrganization -Password (Read-Host -AsSecureString) -TempToken (Read-Host -AsSecureString)
-
-        Accept invite.
-
-    .EXAMPLE
-        PS C:\> Join-SoftdriveOrganization -Body @{ password = (Read-Host -AsSecureString); tempToken = (Read-Host -AsSecureString) }
-
-        Same request, with the whole body passed in -Body.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium', DefaultParameterSetName = 'Properties', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

@@ -1,34 +1,5 @@
 function Disconnect-Softdrive
 {
-<#
-    .SYNOPSIS
-        Forgets the Softdrive connection for this PowerShell session.
-
-    .DESCRIPTION
-        Removes the stored API key, API address and default organization from this session. It does not revoke the key on the server; to do that, use Remove-SoftdriveApiKey.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .EXAMPLE
-        PS C:\> Disconnect-Softdrive
-
-        Forgets the current connection.
-
-    .INPUTS
-        None. This cmdlet does not accept pipeline input.
-
-    .OUTPUTS
-        None.
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([void])]
     param ()

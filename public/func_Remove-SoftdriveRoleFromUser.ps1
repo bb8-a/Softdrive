@@ -1,49 +1,5 @@
 function Remove-SoftdriveRoleFromUser
 {
-<#
-    .SYNOPSIS
-        Remove role from user.
-
-    .DESCRIPTION
-        Remove a role from a user.
-
-        DELETE /users/{id}/roles (OperationId: RemoveRoleFromUser).
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER UserId
-        The ID of the user. Accepts pipeline input by property name.
-
-    .PARAMETER RoleId
-        The ID of the role to remove. A GUID.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Remove-SoftdriveRoleFromUser -UserId '00000000-0000-0000-0000-000000000000' -RoleId '00000000-0000-0000-0000-000000000000' -WhatIf
-
-        Remove role from user. Preview first with -WhatIf.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', DefaultParameterSetName = 'Default', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

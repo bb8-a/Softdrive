@@ -1,57 +1,5 @@
 function Get-SoftdriveAdConfig
 {
-<#
-    .SYNOPSIS
-        Get Active Directory Configurations.
-
-    .DESCRIPTION
-        Gets one item or a list, depending on the parameters you use.
-
-        GET /ad-configs: Get a list of Active Directory Configurations.
-        GET /ad-configs/{id}: Get an Active Directory Configuration by ID.
-
-        When you connected with Connect-Softdrive -OrganizationId, that organization is used unless you pass -OrganizationId.
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER AdConfigId
-        The ID of the ad config. Accepts pipeline input by property name.
-
-    .PARAMETER OrganizationId
-        Filter Active Directory Configurations by organization. A GUID.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Get-SoftdriveAdConfig
-
-        Lists items.
-
-    .EXAMPLE
-        PS C:\> Get-SoftdriveAdConfig -AdConfigId '00000000-0000-0000-0000-000000000000'
-
-        Uses the ById parameter set: Get Active Directory Configuration.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(DefaultParameterSetName = 'List', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

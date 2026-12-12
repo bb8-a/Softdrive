@@ -1,59 +1,5 @@
 function Add-SoftdriveRoleToUser
 {
-<#
-    .SYNOPSIS
-        Add role to user.
-
-    .DESCRIPTION
-        Add a role to a user.
-
-        POST /users/{id}/roles (OperationId: AddRoleToUser).
-
-        Use the parameters to set the properties of the request body, or pass a complete body with -Body (a hashtable, an object or a JSON string).
-
-        The Softdrive (Softnet) API is served from https://softnet.softdrive.co by default; use -BaseUri to override it.
-
-        Authentication uses the connection created by Connect-Softdrive. Run Connect-Softdrive first.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER UserId
-        The ID of the user. Accepts pipeline input by property name.
-
-    .PARAMETER RoleId
-        The ID of the role to add. A GUID.
-
-    .PARAMETER Body
-        The complete request body, as a hashtable, an object or a JSON string. Use it instead of the individual property parameters.
-
-    .PARAMETER BaseUri
-        The base URI of the Softdrive API, for example https://softnet.softdrive.co. Defaults to the one used with Connect-Softdrive.
-
-    .EXAMPLE
-        PS C:\> Add-SoftdriveRoleToUser -UserId '00000000-0000-0000-0000-000000000000' -RoleId '00000000-0000-0000-0000-000000000000'
-
-        Add role to user.
-
-    .EXAMPLE
-        PS C:\> Add-SoftdriveRoleToUser -UserId '00000000-0000-0000-0000-000000000000' -Body @{ roleId = '00000000-0000-0000-0000-000000000000' }
-
-        Same request, with the whole body passed in -Body.
-
-    .INPUTS
-        System.String. Parameters that take an ID accept pipeline input by property name.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Connect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium', DefaultParameterSetName = 'Properties', PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

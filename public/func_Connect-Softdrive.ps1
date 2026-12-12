@@ -1,59 +1,5 @@
 function Connect-Softdrive
 {
-<#
-    .SYNOPSIS
-        Connects to the Softdrive (Softnet) REST API with an API key.
-
-    .DESCRIPTION
-        Stores the API key and the API address for this PowerShell session, so the other Softdrive cmdlets can use them. The key is kept as a SecureString and is
-        never written to the verbose log.
-
-        Unless you use -SkipValidation, the cmdlet makes one request (GET /api/v1/users/me) to check that the key works. If that request fails, the previous connection is kept.
-
-        To get an API key, contact Softdrive support (support@softdrive.co), or create one in the Softdrive dashboard.
-
-        Compatible with Windows PowerShell 5.1 and PowerShell 7+ (Windows, macOS, Linux).
-
-    .PARAMETER ApiKey
-        The Softdrive API key, as a SecureString.
-
-    .PARAMETER OrganizationId
-        An organization ID to use by default. Cmdlets that accept -OrganizationId send it when you do not pass your own.
-
-    .PARAMETER BaseUri
-        The base address of the Softdrive API. Must start with https://. The default is https://softnet.softdrive.co.
-
-    .PARAMETER SkipValidation
-        Does not make the test request. Use it when the key cannot read /users/me.
-
-    .PARAMETER PassThru
-        Returns the connection details (without the key).
-
-    .EXAMPLE
-        PS C:\> Connect-Softdrive -ApiKey (Read-Host -AsSecureString -Prompt 'Softdrive API key')
-
-        Connects with an API key that you type in.
-
-    .EXAMPLE
-        PS C:\> Connect-Softdrive -ApiKey $key -OrganizationId '00000000-0000-0000-0000-000000000000' -PassThru
-
-        Connects and uses one organization by default.
-
-    .INPUTS
-        None. This cmdlet does not accept pipeline input.
-
-    .OUTPUTS
-        System.Management.Automation.PSCustomObject (only with -PassThru)
-
-    .NOTES
-        Licensed under the MIT License; see the LICENSE file in the repository root.
-
-    .LINK
-        Disconnect-Softdrive
-
-    .LINK
-        https://softnet.softdrive.co/api/v1/docs
-#>
     [CmdletBinding(PositionalBinding = $false, HelpUri = 'https://softnet.softdrive.co/api/v1/docs')]
     [OutputType([System.Management.Automation.PSCustomObject])]
     param

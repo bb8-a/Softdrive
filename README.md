@@ -403,9 +403,12 @@ Softdrive/
   README.md
   private/             Private helper (priv_Invoke-SoftdriveRequest.ps1)
   public/              One file per cmdlet (func_<Verb-Noun>.ps1)
+  en-US/               Softdrive-help.xml: the MAML help for every public cmdlet
 ```
 
 The module loads every `priv_*.ps1` file, then every `func_*.ps1` file, and exports a function for each public file. Keep `FunctionsToExport` in the manifest in step with the files in `public/`.
+
+Cmdlet help is XML-based (MAML) and lives in `en-US/Softdrive-help.xml`, not in comment blocks in the function files. PowerShell finds it automatically for the module's functions. When you add or change a cmdlet, update its `<command:command>` entry in that file as well.
 
 ## Verbose logging
 
